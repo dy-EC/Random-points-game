@@ -49,6 +49,7 @@ void gameprocess();
 void help();
 void gameprogram();
 void randomsentens(int a);
+int ai_input_calculate(int a,int b,int sheng);
 
 int main()
 {
@@ -232,9 +233,16 @@ void gameprogram()
         printf(".");fflush(stdout); delay_ms(500);
         printf(".");fflush(stdout); delay_ms(500);
         printf("\n");
-        //报告对方投入
+
+        //报告对方投入 / AI投入
         int input_e;
-        input_e=rand()%(pointe+1)+1;//简易算法
+        // do{
+        //     input_e=rand()%(pointe+1)+1;//简易算法
+        // }while(input_e<10);
+        int middle=(A+B)/2;
+        int pyc=(B-A)/2;
+        input_e=ai_input_calculate(middle,pyc,pointe);
+        
         printf("对方投入：%d\n",input_e);
 
         int ccc=rand()%(B-A+1)+A;
@@ -338,4 +346,329 @@ void randomsentens(int a)
         case 12: printf("I can accept failure, but I cannot accept not trying.  ——Kobe Bryant\n");break;
         case 13: printf("我能接受失败，但无法接受放弃。 ——科比·布莱恩特\n");break;
     }
+}
+int ai_input_calculate(int mid,int pyc,int sheng)
+{
+    int ran=rand()%(100)+1;
+    int o = sheng - 20;  // 100% - 20
+    int a=sheng*80/100; //80%
+    int b=sheng/2;      //50%
+    int c=sheng*30/100; //30%
+    int d=sheng*10/100; //10%
+if(sheng>100)
+{
+    if(mid>=0&&mid<=10)
+    {
+        if(ran<=8)
+        {
+            return sheng;
+        } else if (ran > 8 && ran <= 78) {
+            return rand()%(o-a+1)+a;
+        } else if (ran <= 93) {
+            return rand()%(a-b+1)+b;
+        } else {
+            return rand() % (b - c + 1) + c;
+        }
+    }
+    else if(mid>90&&mid<=100)
+    {
+        if(ran<=85)
+        {
+            return 10;
+        } else if (ran <= 95) {
+            return rand() % (c - d + 1) + d;
+        } else {
+            return rand() % (b - c + 1) + c;
+        }
+    }
+    else if(mid>10&&mid<=25)
+    {
+        if(pyc<=10)
+        {
+            if(ran<=5)
+            {
+                return sheng;
+            } else if (ran <= 45) {
+                return rand()%(o-a+1)+a;
+            } else if (ran <= 85) {
+                return rand()%(a-b+1)+b;
+            } else if (ran <= 97) {
+                return rand()%(b-c+1)+c;
+            } else {
+                return rand()%(c-d+1)+d;
+            }
+        }
+        else if(pyc<=20)
+        {
+            if(ran<=4)
+            {
+                return sheng;
+            } else if (ran <= 39) {
+                return rand()%(o-a+1)+a;
+            } else if (ran <= 76) {
+                return rand()%(a-b+1)+b;
+            } else if (ran <= 91) {
+                return rand()%(b-c+1)+c;
+            } else if (ran <= 98) {
+                return rand()%(c-d+1)+d;
+            } else {
+                return 10;
+            }
+        }
+        else if(pyc<=25)
+        {
+            if(ran<=3)
+            {
+                return sheng;
+            } else if (ran <= 38) {
+                return rand()%(o-a+1)+a;
+            } else if (ran <= 73) {
+                return rand()%(a-b+1)+b;
+            } else if (ran <= 88) {
+                return rand()%(b-c+1)+c;
+            } else if (ran <= 98) {
+                return rand() % (c - d + 1) + d;
+            } else {
+                return 10;
+            }
+        }
+
+    } else if (mid > 75 && mid <= 90) {
+        if (pyc <= 10) {
+            if (ran <= 5) {
+                return rand() % (a - b + 1) + b;
+            } else if (ran <= 17) {
+                return rand() % (b - c + 1) + c;
+            } else if (ran <= 35) {
+                return rand() % (c - d + 1) + d;
+            } else {
+                return 10;
+            }
+        } else if (pyc <= 20) {
+            if (ran <= 5) {
+                return rand() % (a - b + 1) + b;
+            } else if (ran <= 20) {
+                return rand() % (b - c + 1) + c;
+            } else if (ran <= 55) {
+                return rand() % (c - d + 1) + d;
+            } else {
+                return 10;
+            }
+        } else if (pyc <= 25) {
+            if (ran <= 10) {
+                return rand() % (a - b + 1) + b;
+            } else if (ran <= 30) {
+                return rand() % (b - c + 1) + c;
+            } else if (ran <= 70) {
+                return rand() % (c - d + 1) + d;
+            } else {
+                return 10;
+            }
+        }
+    } else if (mid > 25 && mid <= 40) {
+        if (pyc <= 10) {
+            if (ran <= 1) {
+                return sheng;
+            } else if (ran <= 21) {
+                return rand() % (o - a + 1) + a;
+            } else if (ran <= 51) {
+                return rand() % (a - b + 1) + b;
+            } else if (ran <= 81) {
+                return rand() % (b - c + 1) + c;
+            } else if (ran <= 98) {
+                    return rand() % (c - d + 1) + d;
+            } else {
+                return 10;
+            }
+        } else if (pyc <= 30) {
+            if (ran <= 27) {
+                return rand() % (o - a + 1) + a;
+            } else if (ran <= 53) {
+                return rand() % (a - b + 1) + b;
+            } else if (ran <= 77) {
+                return rand() % (b - c + 1) + c;
+            } else if (ran <= 98) {
+                    return rand() % (c - d + 1) + d;
+            } else {
+                return 10;
+            }
+        } else if (pyc <= 40) {
+            if (ran <= 25) {
+                return rand() % (o - a + 1) + a;
+            } else if (ran <= 50) {
+                return rand() % (a - b + 1) + b;
+            } else if (ran <= 75) {
+                return rand() % (b - c + 1) + c;
+            } else if (ran <= 97) {
+                    return rand() % (c - d + 1) + d;
+            } else {
+                return 10;
+            }
+        }
+    } else if (mid > 60 && mid <= 75) {
+        if (pyc <= 10) {
+            if (ran <= 3) {
+                return rand() % (o - a + 1) + a;
+            } else if (ran <= 15) {
+                return rand() % (a - b + 1) + b;
+            } else if (ran <= 35) {
+                return rand() % (b - c + 1) + c;
+            } else if (ran <= 60) {
+                    return rand() % (c - d + 1) + d;
+            } else {
+                return 10;
+            }
+        } else if (pyc <= 30) {
+            if (ran <= 3) {
+                return rand() % (o - a + 1) + a;
+            } else if (ran <= 16) {
+                return rand() % (a - b + 1) + b;
+            } else if (ran <= 38) {
+                return rand() % (b - c + 1) + c;
+            } else if (ran <= 65) {
+                    return rand() % (c - d + 1) + d;
+            } else {
+                return 10;
+            }
+        } else if (pyc <= 40) {
+            if (ran <= 3) {
+                return rand() % (o - a + 1) + a;
+            } else if (ran <= 17) {
+                return rand() % (a - b + 1) + b;
+            } else if (ran <= 42) {
+                return rand() % (b - c + 1) + c;
+            } else if (ran <= 70) {
+                    return rand() % (c - d + 1) + d;
+            } else {
+                return 10;
+            }
+        }
+    } else if (mid > 40 && mid <= 50) {
+        if (pyc <= 10) {
+            if (ran <= 25) {
+                return rand() % (o - a + 1) + a;
+            } else if (ran <= 53) {
+                return rand() % (a - b + 1) + b;
+            } else if (ran <= 80) {
+                return rand() % (b - c + 1) + c;
+            } else {
+                    return rand() % (c - d + 1) + d;
+            }
+        } else if (pyc <= 40) {
+            if (ran <= 25) {
+                return rand() % (o - a + 1) + a;
+            } else if (ran <= 51) {
+                return rand() % (a - b + 1) + b;
+            } else if (ran <= 77) {
+                return rand() % (b - c + 1) + c;
+            } else {
+                    return rand() % (c - d + 1) + d;
+            }
+        } else {
+            return rand() % sheng + 1;
+        }
+    } else {
+        if (pyc <= 10) {
+            if (ran <= 25) {
+                return rand() % (o - a + 1) + a;
+            } else if (ran <= 51) {
+                return rand() % (a - b + 1) + b;
+            } else if (ran <= 77) {
+                return rand() % (b - c + 1) + c;
+            } else {
+                    return rand() % (c - d + 1) + d;
+            }
+        } else if (pyc <= 40) {
+            if (ran <= 25) {
+                return rand() % (o - a + 1) + a;
+            } else if (ran <= 53) {
+                return rand() % (a - b + 1) + b;
+            } else if (ran <= 80) {
+                return rand() % (b - c + 1) + c;
+            } else {
+                    return rand() % (c - d + 1) + d;
+            }
+        }
+    }
+} else {
+    if(sheng<20)
+    {
+        return sheng;
+    }
+    else if(sheng<=50)
+    {
+        if(mid<=30)
+        {
+            if(ran<=90)
+            {
+                return sheng;
+            }else{
+                return (sheng - 10);
+            }
+        }
+        else if(mid<=50)
+        {
+            if (ran <= 40)
+            {
+                return sheng;
+            }else if(ran<=85)
+            {
+                return (sheng - 10);
+            }else
+            {
+                return 10;
+            }
+        }
+        else
+        {
+            if (ran <= 10) 
+            {
+                return sheng;
+            }else if(ran<=90)
+            {
+                return 10;
+            }else
+            {
+                return (sheng-10);
+            }
+        }
+    }
+    else
+    {
+        if(mid<=30)
+        {
+            if (ran <= 15) {
+                return sheng;
+            } else if (ran <= 75) {
+                return (sheng - 20);
+            } else if (ran <= 90)
+            {
+                return (sheng - 10);
+            }
+            else {
+                return 10;
+            }
+        }else if(mid<=50){
+            if (ran <= 5) {
+                return sheng;
+            } else if (ran <= 40) {
+                return (sheng - 20);
+            } else if (ran <= 85) {
+                return (sheng - 10);
+            } else {
+                return 10;
+            }
+        } else {
+            if (ran <= 1) {
+                return sheng;
+            } else if (ran <= 11) {
+                return (sheng - 20);
+            } else if (ran <= 20) {
+                return (sheng - 10);
+            } else {
+                return 10;
+            }
+        }
+    }
+}
 }
