@@ -224,36 +224,34 @@ void gameprogram()
             printf("输入不合法。数量不得超过自身点数且不得小于10。请重新输入：");
             scanf("%d",&input_p);
         }
-        
-
-        printf("\n");
-        printf("————————————————————————————————————————————————————————————————————————\n");
-        printf("等待中");fflush(stdout); delay_ms(500);
-        printf(".");fflush(stdout); delay_ms(500);
-        printf(".");fflush(stdout); delay_ms(500);
-        printf(".");fflush(stdout); delay_ms(500);
-        printf("\n");
-
-        //报告对方投入 / AI投入
+        // 报告对方投入 / AI投入
         int input_e;
         // do{
         //     input_e=rand()%(pointe+1)+1;//简易算法
         // }while(input_e<10);
-        int middle=(A+B)/2;
-        int pyc=(B-A)/2;
-        input_e=ai_input_calculate(middle,pyc,pointe);
+        int middle = (A + B) / 2;
+        int pyc = (B - A) / 2;
+        input_e = ai_input_calculate(middle, pyc, pointe);
+        printf("\n");
+        printf("对方投入：%d\n", input_e);
+        printf("————————————————————————————————————————————————————————————————————————\n");
+        printf("等待中");fflush(stdout); delay_ms(250);
+        printf(".");fflush(stdout); delay_ms(250);
+        printf(".");fflush(stdout); delay_ms(250);
+        printf(".");fflush(stdout); delay_ms(250);
+        printf("\n");
+
         
-        printf("对方投入：%d\n",input_e);
 
         int ccc=rand()%(B-A+1)+A;
         printf("最终判胜率为：%d%%\n",ccc);
-        printf("最终随机点落在");fflush(stdout); delay_ms(500);
-        printf(".");fflush(stdout); delay_ms(500);
-        printf(".");fflush(stdout); delay_ms(500);
-        printf(".");fflush(stdout); delay_ms(500);
-        printf(".");fflush(stdout); delay_ms(500);
-        printf(".");fflush(stdout); delay_ms(500);
-        printf(".");fflush(stdout); delay_ms(500);
+        printf("最终随机点落在");fflush(stdout); delay_ms(250);
+        printf(".");fflush(stdout); delay_ms(250);
+        printf(".");fflush(stdout); delay_ms(250);
+        printf(".");fflush(stdout); delay_ms(250);
+        printf(".");fflush(stdout); delay_ms(250);
+        printf(".");fflush(stdout); delay_ms(250);
+        printf(".");fflush(stdout); delay_ms(250);
         int target=rand()%101;
         
         char ppex;
@@ -262,7 +260,7 @@ void gameprogram()
         if(target<=ccc)
         {
             printf("  "LV"%d\n"END,target);fflush(stdout); delay_ms(2000);
-            printf("  ———— you WIN! ————\n");
+            printf("         ———— you WIN! ————\n");
             scop++;
             changepoint=((input_e)>(pointe*input_p/pointp))?(input_e):(pointe*input_p/pointp);
             pointp+=changepoint;ppex='+';
@@ -271,14 +269,14 @@ void gameprogram()
         else
         {
             printf("  "HONG"%d\n"END,target);fflush(stdout); delay_ms(2000);
-            printf("  ———— you lose ————\n");
+            printf("         ———— you lose ————\n");
             scoe++;
             changepoint=((input_p)>(pointp*input_e/pointe))?(input_p):(pointp*input_e/pointe);
             pointe+=changepoint;eeex='+';
             pointp-=changepoint;ppex='-';
         }
         fflush(stdout); delay_ms(1000);
-        printf("Round %d Result:\nScore: Player %d — %d Enemy\n",round,scop,scoe);
+        printf("Round %d Result:   Score: Player %d — %d Enemy\n",round,scop,scoe);
         printf("Points change:\n");
         printf("敌方：%c %d\n",eeex,changepoint);
         printf("我方：%c %d\n",ppex,changepoint);
@@ -326,7 +324,7 @@ void gameprogram()
             printf("                          —— Peace! ——\n");
         }
     }
-    fflush(stdout); delay_ms(5000);
+    fflush(stdout); delay_ms(2500);
 }
 void randomsentens(int a)
 {
