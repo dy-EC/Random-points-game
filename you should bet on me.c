@@ -115,7 +115,6 @@ void help()
         printf("————————————————————————————————————\n");
         char option[16];
         scanf("%s",option);
-        printf("%s",option);
         switch (option[0])
         {
             case 'B':return;
