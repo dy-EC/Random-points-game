@@ -139,7 +139,7 @@ void gameprogram()
         printf("————————————————————————————————————————————————————————————————————————\n");
         printf("You Should Bet on Me!                                      Processing...\n");
         
-        int num=rand()%(6)+1;
+        int num=rand()%(13)+1;
         randomsentens(num);
         printf("————————————————————————————————————————————————————————————————————————\n");
         printf("Round:  %d                               Score:  Player %d — %d Enemy\n",round,scop,scoe); 
@@ -287,6 +287,10 @@ void gameprogram()
         {
             round++;
         }
+        else
+        {
+            break;
+        }
     }
     printf("————————————————————————————————————————————————————————————————————————\n");
     printf("                          —— GAME OVER ——\n");
@@ -294,25 +298,25 @@ void gameprogram()
     printf("Final Points:\n敌方：%d\n我方：%d\n",pointe,pointp);
     if(pointp>pointe)
     {
-        printf("                         —— YOU WIN!!! ——\n");
+        printf("                          —— YOU WIN!!! ——\n");
     }
     else if(pointp<pointe)
     {
-        printf("                         —— YOU LOST! ——\n");
+        printf("                          —— YOU LOST! ——\n");
     }
     else
     {
         if(scop>scoe)
         {
-            printf("                         —— YOU WIN!!! ——\n");
+            printf("                          —— YOU WIN!!! ——\n");
         }
         else if(scop<scoe)
         {
-            printf("                         —— YOU LOST! ——\n");
+            printf("                          —— YOU LOST! ——\n");
         }
         else
         {
-            printf("                         —— Peace! ——\n");
+            printf("                          —— Peace! ——\n");
         }
     }
     fflush(stdout); delay_ms(5000);
@@ -327,5 +331,12 @@ void randomsentens(int a)
         case 4: printf("Be fearful when others are greedy, and be greedy when others are fearful. ——Warren Buffett\n");break;
         case 5: printf("我们决不投降。 ————丘吉尔\n");break;
         case 6: printf("We Shall Never Surrender!  ——Winston Churchill\n");break;
+        case 7: printf("Never, ever, ever, ever, ever, ever, ever give up.  ——Winston Churchill\n");break;
+        case 8: printf("永远、永远、永远、永远、永远、永远、永远不要放弃。  ————丘吉尔\n");break;
+        case 9: printf("It always seems impossible until it’s done.  ——Nelson Mandela\n");break;
+        case 10: printf("在事情未成功之前，一切总看似不可能。  ————曼德拉\n");break;
+        case 11: printf("坚持非常重要。除非被迫放弃，否则你不应该放弃。  ————埃隆·马斯克\n");break;
+        case 12: printf("I can accept failure, but I cannot accept not trying.  ——Kobe Bryant\n");break;
+        case 13: printf("我能接受失败，但无法接受放弃。 ——科比·布莱恩特\n");break;
     }
 }
