@@ -237,7 +237,7 @@ void gameprogram()
         int input_e;
         input_e=rand()%(pointe+1)+1;//简易算法
         printf("对方投入：%d\n",input_e);
-        
+
         int ccc=rand()%(B-A+1)+A;
         printf("最终判胜率为：%d%%\n",ccc);
         printf("最终随机点落在");fflush(stdout); delay_ms(500);
@@ -283,7 +283,10 @@ void gameprogram()
         }
         // int a=0;
         // scanf("%d",&a);
-        round++;
+        if(round<10)
+        {
+            round++;
+        }
     }
     printf("————————————————————————————————————————————————————————————————————————\n");
     printf("                          —— GAME OVER ——\n");
