@@ -4,53 +4,324 @@
 
 // 然后设置随机数C，在区间AB
 
-// 双方输出点数
+// 双方输出点数 不得少于10点
 
 // 再次取随机数D在1到100,若随机数D小于等于C，则玩家胜，比分计入。
 // 玩家输出点数返还，并取得（对方输出点数）和（自身输出点数比例*对方输出前总点数）的较大值，对方扣除该值。
 
 // 10回合，点数先耗尽失败，同时耗尽按照比分判负/平局。若游戏结束未判负，则根据点数判，点数相同看比分
+
+#ifdef _WIN32
+    #include <windows.h>
+    void delay_ms(unsigned int ms) {
+        Sleep(ms);  // Windows：毫秒
+    }
+#else
+    #include <time.h>
+    void delay_ms(unsigned int ms) {
+        struct timespec ts;
+        ts.tv_sec = ms / 1000;
+        ts.tv_nsec = (long)(ms % 1000) * 1000000L;
+        nanosleep(&ts, NULL);  // Linux/macOS：纳秒结构
+    }
+#endif
+// 示例：    
+//     printf("第一行\n");
+//     fflush(stdout);       // 确保立即显示
+//     delay_ms(1000);       // 等 1 秒
+
+//     printf("第二行\n");
+//     fflush(stdout); delay_ms(1000);
+
+#define HONG "\033[1;31m"
+#define LV "\033[1;32m"
+#define HUANG "\033[1;33m"
+#define LAN "\033[1;34m"
+#define ZI "\033[1;35m"
+#define QING "\033[1;36m"
+#define END "\033[0m"
+
 #include<stdio.h>
 #include<time.h>
+#include<stdlib.h>
 
 void gameprocess();
+void help();
+void gameprogram();
+void randomsentens(int a);
 
 int main()
 {
+    srand(time(NULL));
     while(1)
     {
-        printf("----------------------------------\n");
+        printf("————————————————————————————————————\n");
+        printf("main >\n");
+        printf("————————————————————————————————————\n");
         printf("Welcome to the You Should Bet on Me!!\n");
         printf("[ A ]: Start.\n[ Q ]: Quit\n");
-        printf("----------------------------------\n");
-        char* option;
+        printf("————————————————————————————————————\n");
+        char option[16];
         scanf("%s",option);
         switch (option[0])
         {
-            case 'A':printf("A\n");gameprocess();break;
-            case 'a':printf("A\n");gameprocess();break;
-            case 'Q':printf("Q\n");return 0;
-            case 'q':printf("Q\n");return 0;
-            default:printf("unknown option.please restart the game\n"); return 0;
+            case 'A':gameprocess();break;
+            case 'a':gameprocess();break;
+            case 'Q':return 0;
+            case 'q':return 0;
         }
     }
     return 0;
 }
 void gameprocess()
 {
-    printf("----------------------------------\n");
-    printf("Hello! Which one would you like to start?\n");
-    printf("[ A ]: Start\n[ H ]: Help me,Im rookie.\n");
-    printf("----------------------------------\n");
-    char* option;
-    scanf("%s",option);
-    switch (option[0])
+    while(1)
     {
-        case 'H':printf("help...\n");break;
-        case 'h':printf("help...\n");break;
-        case 'A':break;
-        default:printf("unknown option.so start directly\n"); 
+        printf("————————————————————————————————————\n");
+        printf("main > start >\n");
+        printf("————————————————————————————————————\n");
+        printf("Hello! Which one would you like to start?\n");
+        printf("[ A ]: Start\n[ H ]: Help me,Im rookie.\n[ B ]: Back\n");
+        printf("————————————————————————————————————\n");
+        char option[16];
+        scanf("%s",option);
+        switch (option[0])
+        {
+            case 'H':help();break;
+            case 'h':help();break;
+            case 'B':return;
+            case 'b':return;
+            case 'A':gameprogram();break;
+            case 'a':gameprogram();break;
+        }
     }
-    printf("----------------------------------\n");
-    printf("game");
+    
+}
+void help()
+{
+    while(1)
+    {
+        printf("————————————————————————————————————\n");
+        printf("main > start > help\n");
+        printf("————————————————————————————————————\n");
+        printf("每人初始一千点\n");
+        printf("每回合开始时，给出A到B区间，标记为本轮玩家胜利的概率是A%%到B%%\n");
+        printf("然后设置随机数C，在区间AB\n");
+        printf("双方输出点数,不得少于50点\n");
+        printf("再次取随机数D在1到100,若随机数D小于等于C，则玩家胜，比分计入。\n");
+        printf("玩家输出点数返还，并取得（对方输出点数）和（自身输出点数比例*对方输出前总点数）的较大值，对方扣除该值。\n");
+        printf("10回合，点数先耗尽失败，同时耗尽按照比分判负/平局。若游戏结束未判负，则根据点数判，点数相同看比分\n");
+        printf("[ A ]: Start\n[ B ]: Back\n");
+        printf("————————————————————————————————————\n");
+        char option[16];
+        scanf("%s",option);
+        printf("%s",option);
+        switch (option[0])
+        {
+            case 'B':return;
+            case 'b':return;
+            case 'A':gameprogram();break;
+            case 'a':gameprogram();break;
+        }
+    }
+    
+}
+void gameprogram()
+{
+    int round=1;
+    int scop=0;
+    int scoe=0;
+    int pointp=1000;
+    int pointe=1000;
+    int success=1;
+    while(round<=10)
+    {
+        printf("————————————————————————————————————————————————————————————————————————\n");
+        printf("You Should Bet on Me!                                      Processing...\n");
+        
+        int num=rand()%(6)+1;
+        randomsentens(num);
+        printf("————————————————————————————————————————————————————————————————————————\n");
+        printf("Round:  %d                               Score:  Player %d — %d Enemy\n",round,scop,scoe); 
+        printf("\n");
+        int B=100;
+        int A=0;
+        while(B-A>75)
+        {
+            do{
+                A=rand()%99+1;
+                B=rand()%99+1;
+            }while(A==B);
+        
+            if(A>B)
+            {
+                int temp=B;
+                B=A;
+                A=temp;
+            }
+        }
+        int a=A/2;int b=B/2;int shengyu=50-b;int qujian=b-a;
+        
+        printf("           ");
+        for(int i=1;i<=a;i++)
+        {
+            printf(LV"█"END);
+        }
+        for(int i=1;i<=qujian;i++)
+        {
+            printf(HUANG"█"END);
+        }
+        for(int i=1;i<=shengyu;i++)
+        {
+            printf(HONG"█"END);
+        }
+        printf("\n");
+        //printf("           █░█░█░█░█░█░█░█░█░█░█░█░█░█░█░█░█░█░█░█░█░█░█░█░█░\n");
+        int a_len=(A>=10)? 5:4;
+        if(qujian>a_len+1)//判断百分诉一行能不能装下
+        {
+            printf("           ");
+            for(int i=1;i<=a;i++)
+            {
+                printf(" ");
+            }
+            printf("^ %d%%",A);
+            for(int i=1;i<=qujian-a_len;i++)
+            {
+                printf(" ");
+            }
+            printf("^ %d%%\n",B);
+        }
+        else
+        {
+            printf("           ");
+            for(int i=1;i<=a;i++)
+            {
+                printf(" ");
+            }
+            printf("^ %d%%\n",A);
+            printf("           ");
+            for(int i=1;i<=a;i++)
+            {
+                printf(" ");
+            }
+            for(int i=1;i<=qujian;i++)
+            {
+                printf(" ");
+            }
+            printf("^ %d%%\n",B);
+        }
+        
+        printf("\n敌方剩余点数：%d\n",pointe);
+        printf("我方剩余点数：%d\n",pointp);
+        printf("————————————————————————————————————————————————————————————————————————\n");
+        printf("请输入你要投入的点数：");
+        //考虑投入点数。此处设置人机的算法
+        int input_p;
+        scanf("%d",&input_p);
+        while(input_p>pointp||input_p<10)
+        {
+            printf("输入不合法。数量不得超过自身点数且不得小于10。请重新输入：");
+            scanf("%d",&input_p);
+        }
+        
+
+        printf("\n");
+        printf("————————————————————————————————————————————————————————————————————————\n");
+        printf("等待中");fflush(stdout); delay_ms(500);
+        printf(".");fflush(stdout); delay_ms(500);
+        printf(".");fflush(stdout); delay_ms(500);
+        printf(".");fflush(stdout); delay_ms(500);
+        printf("\n");
+        //报告对方投入
+        int input_e;
+        input_e=rand()%(pointe+1)+1;//简易算法
+
+        int ccc=rand()%(B-A+1)+A;
+        printf("最终判胜率为：%d%%\n",ccc);
+        printf("最终随机点落在");fflush(stdout); delay_ms(500);
+        printf(".");fflush(stdout); delay_ms(500);
+        printf(".");fflush(stdout); delay_ms(500);
+        printf(".");fflush(stdout); delay_ms(500);
+        printf(".");fflush(stdout); delay_ms(500);
+        printf(".");fflush(stdout); delay_ms(500);
+        printf(".");fflush(stdout); delay_ms(500);
+        int target=rand()%101;
+        
+        char ppex;
+        char eeex;
+        int changepoint;
+        if(target<=ccc)
+        {
+            printf("  "LV"%d\n"END,target);fflush(stdout); delay_ms(2000);
+            printf("  ———— you WIN! ————\n");
+            scop++;
+            changepoint=((input_e)>(pointe*input_p/pointp))?(input_e):(pointe*input_p/pointp);
+            pointp+=changepoint;ppex='+';
+            pointe-=changepoint;eeex='-';
+        }
+        else
+        {
+            printf("  "HONG"%d\n"END,target);fflush(stdout); delay_ms(2000);
+            printf("  ———— you lose ————\n");
+            scoe++;
+            changepoint=((input_p)>(pointp*input_e/pointe))?(input_p):(pointp*input_e/pointe);
+            pointe+=changepoint;eeex='+';
+            pointp-=changepoint;ppex='-';
+        }
+        fflush(stdout); delay_ms(1000);
+        printf("Round %d Result:\nScore: Player %d — %d Enemy\n",round,scop,scoe);
+        printf("Points change:\n");
+        printf("敌方：%c %d\n",eeex,changepoint);
+        printf("我方：%c %d\n",ppex,changepoint);
+        
+        fflush(stdout); delay_ms(3000);
+        if(pointe<10||pointp<10)
+        {
+            break;
+        }
+        // int a=0;
+        // scanf("%d",&a);
+        round++;
+    }
+    printf("————————————————————————————————————————————————————————————————————————\n");
+    printf("                          —— GAME OVER ——\n");
+    printf("Total Round: %d                              Score: Player %d — %d Enemy\n",round,scop,scoe);
+    printf("Final Points:\n敌方：%d\n我方：%d\n",pointe,pointp);
+    if(pointp>pointe)
+    {
+        printf("                         —— YOU WIN!!! ——\n");
+    }
+    else if(pointp<pointe)
+    {
+        printf("                         —— YOU LOST! ——\n");
+    }
+    else
+    {
+        if(scop>scoe)
+        {
+            printf("                         —— YOU WIN!!! ——\n");
+        }
+        else if(scop<scoe)
+        {
+            printf("                         —— YOU LOST! ——\n");
+        }
+        else
+        {
+            printf("                         —— Peace! ——\n");
+        }
+    }
+    fflush(stdout); delay_ms(5000);
+}
+void randomsentens(int a)
+{
+    switch(a)
+    {
+        case 1: printf("有志者事竟成。\n");break;
+        case 2: printf("Where is a will,there is a way.\n");break;
+        case 3: printf("在别人贪婪时恐惧，在别人恐惧时贪婪。  ————巴菲特\n");break;
+        case 4: printf("Be fearful when others are greedy, and be greedy when others are fearful. ——Warren Buffett\n");break;
+        case 5: printf("我们决不投降。 ————丘吉尔\n");break;
+        case 6: printf("We Shall Never Surrender!  ——Winston Churchill\n");break;
+    }
 }
