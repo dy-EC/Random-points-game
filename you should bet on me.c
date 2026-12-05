@@ -131,9 +131,23 @@ void gameprogram()
     int round=1;
     int scop=0;
     int scoe=0;
-    int pointp=1000;
-    int pointe=1000;
-    int success=1;
+    printf("————————————————————————————————————\n");
+    printf("请选择初始点数：\n");
+    printf("[ 1 ]: 500\n[ 2 ]: 1000\n[ 3 ]: 5000\n[ 4 ]: 10000\n");
+    printf("————————————————————————————————————\n");
+    char option[16];
+    scanf("%s",option);
+    int pointp = 5000;
+    int pointe = 5000;
+    switch (option[0])
+    {
+        case '1':pointp = 500; pointe = 500; break;
+        case '2':pointp = 1000; pointe = 1000; break;
+        case '3':pointp = 5000; pointe = 5000; break;
+        case '4':pointp = 10000; pointe = 10000; break;
+    }
+    
+    
     while(round<=10)
     {
         printf("————————————————————————————————————————————————————————————————————————\n");
@@ -277,8 +291,8 @@ void gameprogram()
         }
         fflush(stdout); delay_ms(1000);
         printf("Round %d Result:   Score: Player %d — %d Enemy\n",round,scop,scoe);
-        printf("Points change:\n");
-        printf("敌方：%c %d\n",eeex,changepoint);
+        //printf("Points change:\n\n");
+        printf("\n敌方：%c %d\n",eeex,changepoint);
         printf("我方：%c %d\n",ppex,changepoint);
         
         fflush(stdout); delay_ms(3000);
@@ -300,7 +314,7 @@ void gameprogram()
     printf("————————————————————————————————————————————————————————————————————————\n");
     printf("                          —— GAME OVER ——\n");
     printf("Total Round: %d                              Score: Player %d — %d Enemy\n",round,scop,scoe);
-    printf("Final Points:\n敌方：%d\n我方：%d\n",pointe,pointp);
+    printf("Final Points:\n\n敌方：%d\n我方：%d\n",pointe,pointp);
     if(pointp>pointe)
     {
         printf("                          —— YOU WIN!!! ——\n");
